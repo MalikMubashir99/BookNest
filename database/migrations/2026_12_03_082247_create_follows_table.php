@@ -12,8 +12,8 @@ return new class extends Migration {
     {
         Schema::create('follows', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('follower_id')->constrained('users')->cascadeOnDelete();;
-            $table->foreignId('following_id')->constrained('users')->cascadeOnDelete();;
+            $table->foreignId('follower_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('following_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
             $table->unique(['follower_id','following_id']);
         });

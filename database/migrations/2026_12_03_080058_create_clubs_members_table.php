@@ -12,11 +12,11 @@ return new class extends Migration {
     {
         Schema::create('club_members', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('clubs_id')->constrained('reviews')->cascadeOnDelete();
+            $table->foreignId('club_id')->constrained('clubs')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('role')->enum('owner','moderator','member')->default('member');
-            $table->timestamp('joined_at');
-            $table->unique(['clubs_id','user_id']);
+            $table->enum('role',['owner','moderator','member'])->default('member');
+            $table->timestamp('joined_at')->useCurrent();
+            $table->unique(['club_id','user_id']);
             $table->timestamps();
         });
     }

@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->foreignId('clubs_id')->constrained('clubs')->cascadeOnDelete();
             $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
             $table->string('month');
-            $table->string('status')->enum('upcoming','reading','finished')->default('upcoming');
+            $table->enum('status',['upcoming','reading','finished'])->default('upcoming');
             $table->timestamps();
             $table->unique(['clubs_id','book_id','month']);
         });

@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor('user_id')->constrained('users');
-            $table->foreignIdFor('book_id')->constrained('books');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
             $table->tinyInteger('rating');
             $table->text('body');
             $table->integer('likes_count')->default(0);
