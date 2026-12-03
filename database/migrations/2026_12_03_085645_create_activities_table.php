@@ -12,9 +12,10 @@ return new class extends Migration {
     {
         Schema::create('activities', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();;
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('type');
             $table->bigInteger('subject_type');
+            $table->bigInteger('subject_id');
             $table->unique(['subject_type', 'subject_id']);
             $table->timestamps();
         });
