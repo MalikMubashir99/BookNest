@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreignId('book_id')->constrained('books')->cascadeOnDelete();
             $table->enum('status',['want_to_read','reading','finished'])->default('want_to_read');
             $table->integer('current_page')->default(0);
-            $table->timestamp('started_at');
-            $table->timestamp('finished_at');
+            $table->timestamp('started_at')->nullable();
+            $table->timestamp('finished_at')->nullable();
             $table->timestamps();
             $table->unique(['user_id','book_id']);
         });

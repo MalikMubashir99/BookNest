@@ -16,6 +16,8 @@ class User extends Authenticatable
         'email',
         'password',
         'is_admin',
+        'avatar',
+        'bio',
     ];
 
     protected function casts(): array
